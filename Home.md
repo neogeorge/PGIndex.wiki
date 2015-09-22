@@ -135,38 +135,43 @@
                         <td style="border-color: black;">化卦:
                             @Html.Label("LabelDetailPG", !string.IsNullOrEmpty(Model.LabelDetailPG) ? "" + Model.LabelDetailPG : string.Empty, new { @id = "LabelDetailPG", @class = "control-label" })
                         </td>
+                        <td style="border-color: black; text-align: center;"></td>
                         <td style="border-color: black;">本卦:
                             @Html.Label("LabelMainPG", !string.IsNullOrEmpty(Model.LabelMainPG) ? "" + Model.LabelMainPG : string.Empty, new { @id = "LabelMainPG", @class = "control-label" })
                         </td>
                     </tr>
                     <tr>
                         <td style="border-color: black; text-align: center;">
-                            <div id="divImg1_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg1_2" name="hfdivImg1_2" value="@(Model.hfdivImg1_2 ?? string.Empty)" />
-                            <div id="divImg2_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg2_2" name="hfdivImg2_2" value="@(Model.hfdivImg2_2 ?? string.Empty)" />
-                            <div id="divImg3_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg3_2" name="hfdivImg3_2" value="@(Model.hfdivImg3_2 ?? string.Empty)" />
-                            <div id="divImg4_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg4_2" name="hfdivImg4_2" value="@(Model.hfdivImg4_2 ?? string.Empty)" />
-                            <div id="divImg5_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg5_2" name="hfdivImg5_2" value="@(Model.hfdivImg5_2 ?? string.Empty)" />
                             <div id="divImg6_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg6_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg6_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                             <input type="hidden" id="hfdivImg6_2" name="hfdivImg6_2" value="@(Model.hfdivImg6_2 ?? string.Empty)" />
+                            <div id="divImg5_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg5_2" name="hfdivImg5_2" value="@(Model.hfdivImg5_2 ?? string.Empty)" />
+                            <div id="divImg4_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg4_2" name="hfdivImg4_2" value="@(Model.hfdivImg4_2 ?? string.Empty)" />
+                            <div id="divImg3_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg3_2" name="hfdivImg3_2" value="@(Model.hfdivImg3_2 ?? string.Empty)" />
+                            <div id="divImg2_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg2_2" name="hfdivImg2_2" value="@(Model.hfdivImg2_2 ?? string.Empty)" />
+                            <div id="divImg1_2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1_2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1_2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg1_2" name="hfdivImg1_2" value="@(Model.hfdivImg1_2 ?? string.Empty)" />
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            <div id="divImg1" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg1" name="hfdivImg1" value="@(Model.hfdivImg1 ?? string.Empty)" />
-                            <div id="divImg2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg2" name="hfdivImg2" value="@(Model.hfdivImg2 ?? string.Empty)" />
-                            <div id="divImg3" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg3" name="hfdivImg3" value="@(Model.hfdivImg3 ?? string.Empty)" />
-                            <div id="divImg4" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg4" name="hfdivImg4" value="@(Model.hfdivImg4 ?? string.Empty)" />
-                            <div id="divImg5" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
-                            <input type="hidden" id="hfdivImg5" name="hfdivImg5" value="@(Model.hfdivImg5 ?? string.Empty)" />
+
+                        </td>
+                        <td style="border-color: black; text-align: center;">
                             <div id="divImg6" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg6) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg6 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                             <input type="hidden" id="hfdivImg6" name="hfdivImg6" value="@(Model.hfdivImg6 ?? string.Empty)" />
+                            <div id="divImg5" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg5" name="hfdivImg5" value="@(Model.hfdivImg5 ?? string.Empty)" />
+                            <div id="divImg4" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg4" name="hfdivImg4" value="@(Model.hfdivImg4 ?? string.Empty)" />
+                            <div id="divImg3" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg3" name="hfdivImg3" value="@(Model.hfdivImg3 ?? string.Empty)" />
+                            <div id="divImg2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg2" name="hfdivImg2" value="@(Model.hfdivImg2 ?? string.Empty)" />
+                            <div id="divImg1" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            <input type="hidden" id="hfdivImg1" name="hfdivImg1" value="@(Model.hfdivImg1 ?? string.Empty)" />
+                            <div>@(Model.LabelMainNG1 ?? string.Empty)</div>
                         </td>
                     </tr>
                 </table>

@@ -131,7 +131,6 @@
                 <button type="submit" class="btn btn-primary" id="btnSubmit" style="display: none;">送出</button>
                 <input type="button" value="重設" id="b7" class="btn btn-default" style="display: none;" />
                 <br />
-                <br />
                 
                 <div id="divEightText" style="display:none;">
                     <h3>四柱</h3>

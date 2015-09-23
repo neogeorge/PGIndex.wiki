@@ -63,7 +63,7 @@
                     filePath = '@Url.Content("~/Images/pg4.jpg")';
             }
 
-            $('#divImg' + id).css(
+            $('#divImg' + id, '#divImgP' + id).css(
                 {
                     'background-image': 'url(' + filePath + ')',
                     'background-repeat': 'no-repeat',
@@ -108,6 +108,8 @@
                     $('label[id^="LabelMainLiuQin"]').text('');
                     $('label[id^="LabelDetailNG"]').text('');
                     $('label[id^="LabelDetailLiuQin"]').text('');
+                    $('label[id^="LabelMainLiuShou"]').text('');
+                    $('label[id^="LabelShiYing"]').text('');
                     $('#divEightText').hide();
                     $('img[id^="toImg"]').css({ 'visibility': 'hidden' });
                     break;
@@ -120,7 +122,7 @@
 {
     <div id="divPanel1" style="height: 500px;">
         <div class="col-lg-12">
-            <div class="row container-fluid" style="margin-top: 55px;">
+            <div class="" style="margin-top: 55px;">
                 <h3 class="page-header" style="margin: 0; margin-top: 10px; margin-bottom: 10px;">卜卦</h3>
                 <input type="button" value="初爻" id="b1" class="btn btn-default" />
                 <input type="button" value="二爻" id="b2" class="btn btn-default" style="display: none;" />
@@ -131,6 +133,42 @@
                 <button type="submit" class="btn btn-primary" id="btnSubmit" style="display: none;">送出</button>
                 <input type="button" value="重設" id="b7" class="btn btn-default" style="display: none;" />
                 <br />
+
+                <div id="divYu">
+                    <table>
+                        <tr>
+                            <td>
+                                <div id="divImgP6" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg6) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg6 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                            
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="divImgP5" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="divImgP4" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="divImgP3" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="divImgP2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="divImgP1" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1 + ")" : "none");background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
                 
                 <div id="divEightText" style="display:none;">
                     <h3>四柱</h3>
@@ -188,10 +226,12 @@
                             </td>
                         </tr>
                     </table>
-                    <br /><br />
                 </div>
+                <br />
 
-                <table class="table" border="1" style="border-color: black;">
+                <div id="divPG" style="display:none;">
+                    <h3>卦身</h3>                
+                    <table class="table" border="1" style="border-color: black;">
                     <tr>
                         <td style="border-color: black;">化卦:
                             @Html.Label("LabelDetailPG", !string.IsNullOrEmpty(Model.LabelDetailPG) ? "" + Model.LabelDetailPG : string.Empty, new { @id = "LabelDetailPG", @class = "control-label" })
@@ -308,6 +348,9 @@
                             <table>
                                 <tr>
                                     <td>
+                                        @Html.Label("LabelShiYing6", Model.LabelShiYing6 ?? string.Empty, new { @id = "LabelShiYing6", @class = "control-label" })
+                                    </td>
+                                    <td>
                                         <div id="divImg6" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg6) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg6 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg6" name="hfdivImg6" value="@(Model.hfdivImg6 ?? string.Empty)" />
                                     </td>
@@ -319,9 +362,16 @@
                                             @Html.Label("LabelMainLiuQin6", Model.LabelMainLiuQin6 ?? string.Empty, new { @id = "LabelMainLiuQin6", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou6", Model.LabelMainLiuShou6 ?? string.Empty, new { @id = "LabelMainLiuShou6", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                        @Html.Label("LabelShiYing5", Model.LabelShiYing5 ?? string.Empty, new { @id = "LabelShiYing5", @class = "control-label" })
+                                    </td>
                                     <td>
                                         <div id="divImg5" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg5) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg5 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg5" name="hfdivImg5" value="@(Model.hfdivImg5 ?? string.Empty)" />
@@ -334,9 +384,16 @@
                                             @Html.Label("LabelMainLiuQin5", Model.LabelMainLiuQin5 ?? string.Empty, new { @id = "LabelMainLiuQin5", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou5", Model.LabelMainLiuShou5 ?? string.Empty, new { @id = "LabelMainLiuShou5", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                        @Html.Label("LabelShiYing4", Model.LabelShiYing4 ?? string.Empty, new { @id = "LabelShiYing4", @class = "control-label" })
+                                    </td>
                                     <td>
                                         <div id="divImg4" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg4) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg4 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg4" name="hfdivImg4" value="@(Model.hfdivImg4 ?? string.Empty)" />
@@ -349,9 +406,16 @@
                                             @Html.Label("LabelMainLiuQin4", Model.LabelMainLiuQin4 ?? string.Empty, new { @id = "LabelMainLiuQin4", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou4", Model.LabelMainLiuShou4 ?? string.Empty, new { @id = "LabelMainLiuShou4", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                        @Html.Label("LabelShiYing3", Model.LabelShiYing3 ?? string.Empty, new { @id = "LabelShiYing3", @class = "control-label" })
+                                    </td>
                                     <td>
                                         <div id="divImg3" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg3) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg3 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg3" name="hfdivImg3" value="@(Model.hfdivImg3 ?? string.Empty)" />
@@ -364,9 +428,16 @@
                                             @Html.Label("LabelMainLiuQin3", Model.LabelMainLiuQin3 ?? string.Empty, new { @id = "LabelMainLiuQin3", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou3", Model.LabelMainLiuShou3 ?? string.Empty, new { @id = "LabelMainLiuShou3", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                        @Html.Label("LabelShiYing2", Model.LabelShiYing2 ?? string.Empty, new { @id = "LabelShiYing2", @class = "control-label" })
+                                    </td>
                                     <td>
                                         <div id="divImg2" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg2) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg2 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg2" name="hfdivImg2" value="@(Model.hfdivImg2 ?? string.Empty)" />
@@ -379,9 +450,16 @@
                                             @Html.Label("LabelMainLiuQin2", Model.LabelMainLiuQin2 ?? string.Empty, new { @id = "LabelMainLiuQin2", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou2", Model.LabelMainLiuShou2 ?? string.Empty, new { @id = "LabelMainLiuShou2", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                        @Html.Label("LabelShiYing1", Model.LabelShiYing1 ?? string.Empty, new { @id = "LabelShiYing1", @class = "control-label" })
+                                    </td>
                                     <td>
                                         <div id="divImg1" style="background-image:@(!string.IsNullOrEmpty(Model.hfdivImg1) ? "url(" + Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "") + Model.hfdivImg1 + ")" : "none" );background-repeat:no-repeat;width:@(Model.hfIsMobile == "0" ? "300px" : "60px");height:@(Model.hfIsMobile == "0" ? "76px" : "15px")"></div>
                                         <input type="hidden" id="hfdivImg1" name="hfdivImg1" value="@(Model.hfdivImg1 ?? string.Empty)" />
@@ -394,12 +472,17 @@
                                             @Html.Label("LabelMainLiuQin1", Model.LabelMainLiuQin1 ?? string.Empty, new { @id = "LabelMainLiuQin1", @class = "control-label" })
                                         </div>
                                     </td>
-                                    <td></td>
+                                    <td>
+                                        <div style="padding-left:5px;">
+                                            @Html.Label("LabelMainLiuShou1", Model.LabelMainLiuShou1 ?? string.Empty, new { @id = "LabelMainLiuShou1", @class = "control-label" })
+                                        </div>
+                                    </td>
                                 </tr>
                             </table>
                         </td>
                     </tr>
                 </table>
+                </div>
 
                 <input type="hidden" id="hfYu1" name="hfYu1" />
                 <input type="hidden" id="hfYu2" name="hfYu2" />
@@ -413,4 +496,4 @@
     <input type="hidden" id="hfIsMobile" name="hfIsMobile" />
 }
 @Html.Raw(ViewBag.message1)
-<br /><br /><br /><br /><br /><br /><br /> <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+<br /><br /><br /><br /><br /><br /><br /> <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />

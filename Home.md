@@ -147,6 +147,9 @@
                                 <h4 style="font-weight: bold;">月<br />破</h4>
                             </td>
                             <td style="border-color: black; text-align: center;">
+                                <h4 style="font-weight: bold;">旺<br />相</h4>
+                            </td>
+                            <td style="border-color: black; text-align: center;">
                                 <h4 style="font-weight: bold;">時</h4>
                             </td>
                             <td style="border-color: black; text-align: center;">
@@ -168,6 +171,9 @@
                             </td>
                             <td style="border-color: black; text-align: center;">
                                 @Html.Raw("<label class='control-label'>" + (Model.PGYuePo ?? string.Empty) + "</label>")
+                            </td>
+                            <td style="border-color: black; text-align: center;">
+                                @Html.Raw("<label class='control-label'>" + (Model.PGWangXiang ?? string.Empty) + "</label>")
                             </td>
                             <td style="border-color: black; text-align: center;">
                                 @Html.Raw("<label class='control-label'>" + (Model.LabelE7 ?? string.Empty) + "<br /><br />" + (Model.LabelE8 ?? string.Empty) + "</label>")

@@ -17,12 +17,12 @@
     }
 
     $(function () {
-
+        //判斷是否來自手機
         if(isMobile)
             $('#hfIsMobile').val('1');
         else
             $('#hfIsMobile').val('0');
-
+        //自動卜卦-卦爻(初爻~上爻)及重設按鈕事件
         $('input[id^="b"]').click(function () {
             var id = $(this).attr('id');
             id = id.substring(1, 2);
@@ -63,59 +63,222 @@
                     filePath = '@Url.Content("~/Images/pg4.jpg")';
             }
 
-            $('#divImg' + id, '#divImgP' + id).css(
+            $('#divImg' + id).css(
                 {
                     'background-image': 'url(' + filePath + ')',
                     'background-repeat': 'no-repeat',
                     'width': iWidth,
                     'height': iHeight
                 });
+
+            $('#divImgP' + id).css(
+                {
+                    'background-image': 'url(' + filePath + ')',
+                    'background-repeat': 'no-repeat',
+                    'width': iWidth,
+                    'height': iHeight
+                });
+
             $('#hfdivImg' + id).val(filePath);
 
             switch (id) {
-                case '1':
+                case '1': //初爻
                     $('#b2').show();
                     $('#hfYu1').val(num);
                     break;
-                case '2':
+                case '2': //二爻
                     $('#b3').show();
                     $('#hfYu2').val(num);
                     break;
-                case '3':
+                case '3': //三爻
                     $('#b4').show();
                     $('#hfYu3').val(num);
                     break;
-                case '4':
+                case '4': //四爻
                     $('#b5').show();
                     $('#hfYu4').val(num);
                     break;
-                case '5':
+                case '5': //五爻
                     $('#b6').show();
                     $('#hfYu5').val(num);
                     break;
-                case '6':
+                case '6': //上爻
                     $('#b7').show();
                     $('#btnSubmit').show();
                     $('#hfYu6').val(num);
                     break;
                 case '7':
+                    $('input[id^="b"]').hide();
                     $('#b1').show();
                     $('#btnSubmit').hide();
-                    $('#LabelMainPG, #LabelDetailPG').text('');
-                    $('input[id^="hfYu"]').val('');
-                    $('div[id^="divImg"]').css({ 'background-image': 'none' });
-                    $('label[id^="LabelMainNG"]').text('');                    
-                    $('label[id^="LabelMainLiuQin"]').text('');
-                    $('label[id^="LabelDetailNG"]').text('');
-                    $('label[id^="LabelDetailLiuQin"]').text('');
-                    $('label[id^="LabelMainLiuShou"]').text('');
-                    $('label[id^="LabelShiYing"]').text('');
-                    $('#divEightText').hide();
-                    $('img[id^="toImg"]').css({ 'visibility': 'hidden' });
+                    RunHide();
+                    break;
+            }
+        });
+        //返回手/自動選擇頁按鈕事件
+        $('#autoBack, #manualBack').click(function () {
+            $('#divFirst, #divYu').show();
+            $('#divAuto, #divManual').hide();
+
+            RunHide();
+        });
+        //自動卜卦按鈕事件
+        $('#autoBtn').click(function () {
+            $('#divFirst').hide();
+            $('#divYu, #divAuto').show();
+            $('#lblManual').text('初爻');
+            $('#hfIsAuto').val('1');
+            $('input[id^="b"]').hide();
+            $('#b1').show();
+            $('#btnSubmit').hide();
+        });
+        //手動卜卦按鈕事件
+        $('#manualBtn').click(function () {
+            $('#divFirst').hide();
+            $('#divYu, #divManual').show();
+            $('#hfIsAuto').val('0');
+            $('#yangBtn, #yangDuBtn, #yinBtn, #yinDuBtn').show();
+            $('#btnSubmit2').hide();
+            $('#lblManual').text('初爻');
+        });
+        //手動卜卦-重設按鈕事件
+        $('#resetManual').click(function () {
+            $('#yangBtn, #yangDuBtn, #yinBtn, #yinDuBtn').show();
+            $('#btnSubmit2').hide();
+            $('#lblManual').text('初爻');
+            RunHide();
+        });
+        //手動卜卦-陽爻, 陰爻, 陽爻動爻, 陰爻動爻按鈕事件
+        $('#yangBtn, #yangDuBtn, #yinBtn, #yinDuBtn').click(function () {
+            var currentId = $(this).attr('id');
+            var id = GetYuNumer($('#lblManual').text());
+            var num = '';
+
+            if (isMobile) {
+                iWidth = '60px';
+                iHeight = '15px';
+            } else {
+                iWidth = '300px';
+                iHeight = '76px';
+            }
+
+            if (currentId == 'yangBtn') {
+                if (isMobile)
+                    filePath = '@Url.Content("~/Images/pgm1.jpg")';
+                else
+                    filePath = '@Url.Content("~/Images/pg1.jpg")';
+                num = '1';
+            }
+            else if (currentId == 'yangDuBtn') {
+                if (isMobile)
+                    filePath = '@Url.Content("~/Images/pgm2.jpg")';
+                else
+                    filePath = '@Url.Content("~/Images/pg2.jpg")';
+                num = '2';
+            }
+            else if (currentId == 'yinBtn') {
+                if (isMobile)
+                    filePath = '@Url.Content("~/Images/pgm3.jpg")';
+                else
+                    filePath = '@Url.Content("~/Images/pg3.jpg")';
+                num = '3';
+            }
+            else if (currentId == 'yinDuBtn') {
+                if (isMobile)
+                    filePath = '@Url.Content("~/Images/pgm4.jpg")';
+                else
+                    filePath = '@Url.Content("~/Images/pg4.jpg")';
+                num = '4';
+            }
+
+            $('#divImg' + id).css(
+                {
+                    'background-image': 'url(' + filePath + ')',
+                    'background-repeat': 'no-repeat',
+                    'width': iWidth,
+                    'height': iHeight
+                });
+
+            $('#divImgP' + id).css(
+                {
+                    'background-image': 'url(' + filePath + ')',
+                    'background-repeat': 'no-repeat',
+                    'width': iWidth,
+                    'height': iHeight
+                });
+
+            $('#hfdivImg' + id).val(filePath);
+
+            switch (id) {
+                case '1':
+                    $('#hfYu1').val(num);
+                    $('#lblManual').text('二爻');
+                    break;
+                case '2':
+                    $('#hfYu2').val(num);
+                    $('#lblManual').text('三爻');
+                    break;
+                case '3':
+                    $('#hfYu3').val(num);
+                    $('#lblManual').text('四爻');
+                    break;
+                case '4':
+                    $('#hfYu4').val(num);
+                    $('#lblManual').text('五爻');
+                    break;
+                case '5':
+                    $('#hfYu5').val(num);
+                    $('#lblManual').text('上爻');
+                    break;
+                case '6':
+                    $('#yangBtn, #yangDuBtn, #yinBtn, #yinDuBtn').hide();
+                    $('#btnSubmit2').show();
+                    $('#hfYu6').val(num);
+                    $('#lblManual').text('');
                     break;
             }
         });
     });
+    //重設按鈕事件預設設定
+    function RunHide() {
+        $('#divYu').show();
+        $('#divEightText, #divPG').hide();
+        $('div[id^="divImg"]').css({ 'background-image': 'none' });
+        $('img[id^="toImg"]').css({ 'visibility': 'hidden' });
+        $('input[id^="hfYu"]').val('');
+        $('#LabelMainPG, #LabelDetailPG').text('');
+        $('label[id^="LabelMainNG"]').text('');
+        $('label[id^="LabelMainLiuQin"]').text('');
+        $('label[id^="LabelDetailNG"]').text('');
+        $('label[id^="LabelDetailLiuQin"]').text('');
+        $('label[id^="LabelMainLiuShou"]').text('');
+        $('label[id^="LabelShiYing"]').text('');
+    }
+    //手動卜卦-取得爻數
+    function GetYuNumer(str) {
+        var result = '';
+        switch (str) {
+            case '初爻':
+                result = '1';
+                break;
+            case '二爻':
+                result = '2';
+                break;
+            case '三爻':
+                result = '3';
+                break;
+            case '四爻':
+                result = '4';
+                break;
+            case '五爻':
+                result = '5';
+                break;
+            case '上爻':
+                result = '6';
+                break;
+        }
+        return result;
+    }
 </script>
 
 @using (Html.BeginForm("Index", "PG", new { }, FormMethod.Post, new { @id = "formPost", @class = "form-horizontal", role = "form" }))
@@ -124,17 +287,37 @@
         <div class="col-lg-12">
             <div class="" style="margin-top: 55px;">
                 <h3 class="page-header" style="margin: 0; margin-top: 10px; margin-bottom: 10px;">卜卦</h3>
-                <input type="button" value="初爻" id="b1" class="btn btn-default" />
-                <input type="button" value="二爻" id="b2" class="btn btn-default" style="display: none;" />
-                <input type="button" value="三爻" id="b3" class="btn btn-default" style="display: none;" />
-                <input type="button" value="四爻" id="b4" class="btn btn-default" style="display: none;" />
-                <input type="button" value="五爻" id="b5" class="btn btn-default" style="display: none;" />
-                <input type="button" value="上爻" id="b6" class="btn btn-default" style="display: none;" />
-                <button type="submit" class="btn btn-primary" id="btnSubmit" style="display: none;">送出</button>
-                <input type="button" value="重設" id="b7" class="btn btn-default" style="display: none;" />
-                <br />
+
+                <div id="divFirst">
+                    <input type="button" value="自動卜卦" id="autoBtn" class="btn btn-primary" onclick="$('#divAuto').show();" />
+                    <input type="button" value="手動卜卦" id="manualBtn" class="btn btn-primary" onclick="$('#divManual').show();" />
+                </div>
+
+                <div id="divAuto" style="display:none;">
+                    <input type="button" value="初爻" id="b1" class="btn btn-default" />
+                    <input type="button" value="二爻" id="b2" class="btn btn-default" style="display: none;" />
+                    <input type="button" value="三爻" id="b3" class="btn btn-default" style="display: none;" />
+                    <input type="button" value="四爻" id="b4" class="btn btn-default" style="display: none;" />
+                    <input type="button" value="五爻" id="b5" class="btn btn-default" style="display: none;" />
+                    <input type="button" value="上爻" id="b6" class="btn btn-default" style="display: none;" />
+                    <button type="submit" class="btn btn-primary" id="btnSubmit" style="display: none;">送出</button>
+                    <input type="button" value="重設" id="b7" class="btn btn-default" style="display: none;" />
+                    <input type="button" value="返回手/自動選擇頁" id="autoBack" class="btn btn-default" />
+                </div>
+
+                <div id="divManual" style="display:none;">
+                    <input type="button" value="陽爻" id="yangBtn" class="btn btn-default" />
+                    <input type="button" value="陰爻" id="yinBtn" class="btn btn-default" />
+                    <input type="button" value="陽爻動爻" id="yangDuBtn" class="btn btn-default" />
+                    <input type="button" value="陰爻動爻"" id="yinDuBtn" class="btn btn-default" />
+                    <button type="submit" class="btn btn-primary" id="btnSubmit2" style="display: none;">送出</button>
+                    <input type="button" value="重設" id="resetManual" class="btn btn-default" />
+                    <input type="button" value="返回手/自動選擇頁" id="manualBack" class="btn btn-default" /><br />
+                    <label id="lblManual" style="padding-top:5px;padding-left:3px;font-size:16px;">初爻</label>
+                </div>
 
                 <div id="divYu">
+                    <br />
                     <table>
                         <tr>
                             <td>
@@ -227,7 +410,6 @@
                         </tr>
                     </table>
                 </div>
-                <br />
 
                 <div id="divPG" style="display:none;">
                     <h3>卦身</h3>                
@@ -494,6 +676,7 @@
         </div>
     </div>
     <input type="hidden" id="hfIsMobile" name="hfIsMobile" />
+    <input type="hidden" id="hfIsAuto" name="hfIsAuto" />
 }
 @Html.Raw(ViewBag.message1)
 <br /><br /><br /><br /><br /><br /><br /> <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
